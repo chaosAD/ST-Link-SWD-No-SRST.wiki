@@ -35,8 +35,9 @@ transport select "hla_swd"
 
 source [find target/stm32f1x_stlink.cfg]
 
+# THE FOLLOWING COMMAND MUST COME LAST!
 # Reissue reset_config command. But this time we disable the
-# hardware-reset on connection.
+# hardware-reset-on-connection.
 reset_config none
 ```
 
