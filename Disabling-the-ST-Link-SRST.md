@@ -22,7 +22,7 @@ source [find target/stm32f1x_stlink.cfg]
 ```
 The command `reset_config` configures the debug probe hardware to assert system reset on connection through `srst_only` option. As a side note, `srst_nogate` option indicates that `srst` signal does not `gate` SWD/JTAG communication [1], which means the SWD/JTAG communication signals are **NOT** blocked/stopped from reaching the target when `srst` pin is asserted. Actually the `reset_config` command there is redundant, because the command appears again in some other configuration script included by `stm32f1x_stlink.cfg`. So deleting the line makes no different. 
  
-To disable the hardware-reset on connection, the `reset_config` command **MUST** be reissued after the `source [find target/stm32f1x_stlink.cfg]` line as follow:
+To disable the hardware-reset on connection, the `reset_config` command **MUST** be reissued **AFTER** the `source [find target/stm32f1x_stlink.cfg]` line as follow:
 
 ```
 # This is an STM32F103ChinaBoard board with a single STM32F103C8Tx chip.
@@ -33,6 +33,8 @@ source [find interface/stlink-v2.cfg]
 set WORKAREASIZE 0x5000
 transport select "hla_swd"
 
+# The hardware-reset-on-connection command is issued in the following
+# configuration file
 source [find target/stm32f1x_stlink.cfg]
 
 # THE FOLLOWING COMMAND MUST COME LAST!
