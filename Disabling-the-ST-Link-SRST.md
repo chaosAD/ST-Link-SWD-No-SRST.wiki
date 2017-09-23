@@ -1,8 +1,8 @@
 In the following tutorial, I am assuming you are using ST-Link and SW4STM32 IDE.
 
-The OpenOCD (at least for version >0.10.0) has configuration scripts that enable `srst` (system reset) by default. What this does is to connect to the target under hardware reset by asserting `nsrt`. This is to allow debugging low-power MCU or MCU which re-purposes its `SWD` pins as I/O. For both types, the MCU cannot be programmed nor hardware-debugged without `nsrt`. The `nrst` pin of ST-Link must be connected to `RST` pin of the MCU. Otherwise, the OpenOCD will fail to erase and start the debugging session.
+The OpenOCD (at least for version >0.10.0) has configuration scripts that enable `srst` (system reset) by default. What this does is to connect to the target under hardware reset by asserting `nsrt`. This is to allow debugging low-power MCU or MCU which re-purposes its `SWD` pins as I/O. For both types, the MCU cannot be programmed nor hardware-debugged without `nsrt`. The `nrst` pin of ST-Link **MUST** be connected to `RST` pin of the MCU. Otherwise, the OpenOCD will fail to erase and start the debugging session.
 
-Some ST-Link clone does not have `nsrt` pin, although the ST-Link firmware is capable of generating the signal. To overcome this, the ST-Link hardware can be amended by soldering a wire from PB0 pin to some free pin on the pin header. Alternatively, the OCD configuration script can be modified to disable the feature.
+Some ST-Link clone does not have `nsrt` pin, although the ST-Link firmware is capable of generating the signal. To overcome this, the ST-Link hardware can be amended by soldering a wire from `PB0` pin to some free pin on the pin header. Alternatively, the OCD configuration script can be modified to disable the feature.
 
 If the SW4STM32 project was created for the custom board, there is a configuration script with `.cfg` extension in the project folder. The content probably looks like the following
 
@@ -20,9 +20,9 @@ reset_config srst_only srst_nogate
 
 source [find target/stm32f1x_stlink.cfg]
 ```
-The command `reset_config` configures the debug probe hardware to assert system reset on connection through `srst_only` option. As a side note, `srst_nogate` option indicates that `srst` signal does not `gate` SWD/JTAG communication [1], which means the SWD/JTAG communication signals are _NOT_ blocked/stopped from reaching the target when `srst` pin is asserted. Actually the `reset_config` command there is redundant, because the command appears again in some other configuration script included by `stm32f1x_stlink.cfg`. So deleting the line makes no different. 
+The command `reset_config` configures the debug probe hardware to assert system reset on connection through `srst_only` option. As a side note, `srst_nogate` option indicates that `srst` signal does not `gate` SWD/JTAG communication [1], which means the SWD/JTAG communication signals are **NOT** blocked/stopped from reaching the target when `srst` pin is asserted. Actually the `reset_config` command there is redundant, because the command appears again in some other configuration script included by `stm32f1x_stlink.cfg`. So deleting the line makes no different. 
  
-To disable the hardware-reset on connection, the `reset_config` command must be reissued after the `source [find target/stm32f1x_stlink.cfg]` line as follow:
+To disable the hardware-reset on connection, the `reset_config` command **MUST** be reissued after the `source [find target/stm32f1x_stlink.cfg]` line as follow:
 
 ```
 # This is an STM32F103ChinaBoard board with a single STM32F103C8Tx chip.
