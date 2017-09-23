@@ -1,1 +1,1 @@
-Welcome to the ST-Link-SWD-No-SRST wiki!
+OpenOCD (at least for version >0.10.0) has ST-Link configuration scripts that enable `srst` (system reset) by default. This is to allow debugging lower power MCU or MCU which re-purposes the `SWD` pins as I/O. It requires `nrst` pin of ST-Link to be connected to RST pin of the MCU.  
