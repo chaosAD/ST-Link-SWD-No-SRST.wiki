@@ -1,6 +1,6 @@
 In the following tutorial, I am assuming you are using ST-Link and SW4STM32 IDE.
 
-The OpenOCD (at least for version >0.10.0) has configuration scripts that enable `srst` (system reset) by default. What this does is to connect to the target under hardware reset by asserting `nsrt`. This is to allow debugging low-power MCU or MCU which re-purposes its `SWD` pins as I/O. For both types, the MCU cannot be programmed nor hardware-debugged. In this setting, `nrst` pin of ST-Link must be connected to `RST` pin of the MCU. Otherwise, the OpenOCD will fail to erase and start the debugging session.
+The OpenOCD (at least for version >0.10.0) has configuration scripts that enable `srst` (system reset) by default. What this does is to connect to the target under hardware reset by asserting `nsrt`. This is to allow debugging low-power MCU or MCU which re-purposes its `SWD` pins as I/O. For both types, the MCU cannot be programmed nor hardware-debugged without `nsrt`. In this setting, `nrst` pin of ST-Link must be connected to `RST` pin of the MCU. Otherwise, the OpenOCD will fail to erase and start the debugging session.
 
 Some ST-Link clone does not have `nsrt` pin, although the ST-Link firmware is capable of generating the signal. To overcome this, the ST-Link hardware can be amended by soldering a wire from PB0 pin to some free pin on the pin header. Alternatively, the OCD configuration script can be modified to disable the feature.
 
