@@ -21,7 +21,9 @@ reset_config srst_only srst_nogate
 source [find target/stm32f1x_stlink.cfg]
 ```
 The command `reset_config` configures the debug probe hardware to assert system reset on connection through `srst_only` option. As a side note, `srst_nogate` option indicates that `srst` signal does not `gate` SWD/JTAG communication [1], which means the SWD/JTAG communication signals are **NOT** blocked/stopped from reaching the target when `srst` pin is asserted. Actually the `reset_config` command there is redundant, because the command appears again in some other configuration script included by `stm32f1x_stlink.cfg`. So deleting the line makes no different. 
- 
+
+**[Note: The lastest version of SW4STM32 IDE allows editing the configuration through GUI. So the following laborous steps are not neeeded.]**
+
 To disable the hardware-reset on connection, the `reset_config` command **MUST** be reissued **AFTER** the `source [find target/stm32f1x_stlink.cfg]` line as follow:
 
 ```
